@@ -4,7 +4,7 @@ const PREFIX = 'pixel-lili-pwa:' + BASE.pathname + ':';
 const CACHE = PREFIX + 'v1.0.4';
 const url = p => new URL(p, BASE).href;
 const INDEX = url('index.html');
-const SHELL = ['index.html','manifest.webmanifest','icons/icon-192.png','icons/icon-512.png','icons/maskable-512.png','icons/apple-touch-icon.png','pixel-sdk.js','lili-achievements.js','lili-pixel-integration.js','music/adventure.ogg','music/sunny.ogg','music/safe.ogg','music/npc.ogg','music/xd-journey.ogg','music/xd-decisive.ogg','music/xd-explore.ogg','music/xd-minigame.ogg','music/xd-dungeon.ogg','music/xd-prepare.ogg','music/xd-rest.ogg','music/xd-final.ogg','music/xd-ice.ogg','music/xd-title.ogg','music/CREDITOS.txt'].map(url);
+const SHELL = ['index.html','manifest.webmanifest','icons/icon-192.png','icons/icon-512.png','icons/maskable-512.png','icons/apple-touch-icon.png','pixel-sdk.js','lili-achievements.js','lili-pixel-integration.js','music/adventure.ogg','music/sunny.ogg','music/safe.ogg','music/npc.ogg'].map(url);
 const STATIC = new Set(SHELL.filter(x=>x!==INDEX));
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(SHELL.map(u=>new Request(u,{cache:'reload'})))));

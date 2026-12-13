@@ -273,24 +273,45 @@ async function init(){
  const read=async ref=>(await F.getDocFromServer(ref)).data();
  const google=new A.GoogleAuthProvider();
  google.setCustomParameters({prompt:'select_account'});
+ async function list(uid,path){
+  await connectDatabase()
+  return (await F.getDocsFromServer(F.collection(db,'players',uid,path))).docs
+ }
  async function deleteAccount(password){
   const u=user();
   if(u.providerData.some(x=>x.providerId==='password'))await A.reauthenticateWithCredential(u,A.EmailAuthProvider.credential(u.email,password));
   else await A.reauthenticateWithPopup(u,google);
   await connectDatabase();
-  const batch=F.writeBatch(db);
-  for(const id of ids)for(const path of ['history','collections'])batch.delete(doc(u.uid,path,id));
-  batch.delete(doc(u.uid,'achievementsV2','lili'));
-  batch.delete(doc(u.uid));await batch.commit();
+  for(const path of ['history','collections','achievementsV2']){
+   const docs=await list(u.uid,path)
+   while(docs.length){
+    const batch=F.writeBatch(db)
+    docs.splice(0,400).forEach(d=>batch.delete(d.ref))
+    await batch.commit()
+   }
+  }
+  await F.deleteDoc(doc(u.uid))
   try{await A.deleteUser(u)}catch(e){e.pixelDeleted=true;throw e}
  }
+ let publishing
+ async function publish(){
+  await connectDatabase()
+  const ref=F.doc(db,'pixelReleases','lili')
+  const payload="{\"name\":\"Lili’s Adventure\",\"cover\":1,\"order\":2,\"medals\":[{\"id\":\"lili_01\",\"rank\":\"bronze\",\"name\":\"Primeiro morango\",\"description\":\"Colete um morango\",\"rarity\":\"common\",\"category\":\"Coleta|Collecting|Colección|収集|수집\"},{\"id\":\"lili_02\",\"rank\":\"bronze\",\"name\":\"Primeiros passos\",\"description\":\"Colete 10 morangos no total\",\"rarity\":\"common\",\"category\":\"Coleta|Collecting|Colección|収集|수집\"},{\"id\":\"lili_03\",\"rank\":\"bronze\",\"name\":\"Saltitante\",\"description\":\"Realize 50 saltos válidos\",\"rarity\":\"common\",\"category\":\"Saltos|Jumps|Saltos|ジャンプ|점프\"},{\"id\":\"lili_04\",\"rank\":\"bronze\",\"name\":\"Exploradora\",\"description\":\"Conclua a fase 1\",\"rarity\":\"common\",\"category\":\"Campanha|Campaign|Campaña|冒険|캠페인\"},{\"id\":\"lili_05\",\"rank\":\"bronze\",\"name\":\"Mais morangos\",\"description\":\"Colete 25 morangos no total\",\"rarity\":\"common\",\"category\":\"Coleta|Collecting|Colección|収集|수집\"},{\"id\":\"lili_06\",\"rank\":\"bronze\",\"name\":\"Persistente\",\"description\":\"Conclua 3 fases no total\",\"rarity\":\"common\",\"category\":\"Campanha|Campaign|Campaña|冒険|캠페인\"},{\"id\":\"lili_07\",\"rank\":\"bronze\",\"name\":\"Aventureira\",\"description\":\"Conclua a fase 2\",\"rarity\":\"uncommon\",\"category\":\"Campanha|Campaign|Campaña|冒険|캠페인\"},{\"id\":\"lili_08\",\"rank\":\"bronze\",\"name\":\"Cestinha cheia\",\"description\":\"Colete 50 morangos no total\",\"rarity\":\"uncommon\",\"category\":\"Coleta|Collecting|Colección|収集|수집\"},{\"id\":\"lili_09\",\"rank\":\"bronze\",\"name\":\"Pulo perfeito\",\"description\":\"Conclua uma fase sem morrer\",\"rarity\":\"uncommon\",\"category\":\"Sobrevivência|Survival|Supervivencia|生存|생존\"},{\"id\":\"lili_10\",\"rank\":\"bronze\",\"name\":\"De novo!\",\"description\":\"Conclua 5 fases no total\",\"rarity\":\"uncommon\",\"category\":\"Campanha|Campaign|Campaña|冒険|캠페인\"},{\"id\":\"lili_11\",\"rank\":\"bronze\",\"name\":\"Colecionadora\",\"description\":\"Colete 100 morangos no total\",\"rarity\":\"uncommon\",\"category\":\"Coleta|Collecting|Colección|収集|수집\"},{\"id\":\"lili_12\",\"rank\":\"bronze\",\"name\":\"Passos de princesa\",\"description\":\"Realize 250 saltos válidos\",\"rarity\":\"uncommon\",\"category\":\"Saltos|Jumps|Saltos|ジャンプ|점프\"},{\"id\":\"lili_13\",\"rank\":\"silver\",\"name\":\"Três desafios\",\"description\":\"Conclua as fases 1, 2 e 3\",\"rarity\":\"uncommon\",\"category\":\"Campanha|Campaign|Campaña|冒険|캠페인\"},{\"id\":\"lili_14\",\"rank\":\"silver\",\"name\":\"Sem tropeços\",\"description\":\"Conclua duas fases seguidas sem morrer\",\"rarity\":\"rare\",\"category\":\"Sobrevivência|Survival|Supervivencia|生存|생존\"},{\"id\":\"lili_15\",\"rank\":\"silver\",\"name\":\"Doce aventura\",\"description\":\"Colete 200 morangos no total\",\"rarity\":\"rare\",\"category\":\"Coleta|Collecting|Colección|収集|수집\"},{\"id\":\"lili_16\",\"rank\":\"silver\",\"name\":\"Maratonista\",\"description\":\"Conclua 10 fases no total\",\"rarity\":\"rare\",\"category\":\"Campanha|Campaign|Campaña|冒険|캠페인\"},{\"id\":\"lili_17\",\"rank\":\"silver\",\"name\":\"Nas alturas\",\"description\":\"Realize 500 saltos válidos\",\"rarity\":\"rare\",\"category\":\"Saltos|Jumps|Saltos|ジャンプ|점프\"},{\"id\":\"lili_18\",\"rank\":\"silver\",\"name\":\"Cesta dourada\",\"description\":\"Colete 350 morangos no total\",\"rarity\":\"rare\",\"category\":\"Coleta|Collecting|Colección|収集|수집\"},{\"id\":\"lili_19\",\"rank\":\"silver\",\"name\":\"Ritmo perfeito\",\"description\":\"Conclua 3 fases seguidas sem morrer\",\"rarity\":\"very_rare\",\"category\":\"Sobrevivência|Survival|Supervivencia|生存|생존\"},{\"id\":\"lili_20\",\"rank\":\"silver\",\"name\":\"Veterana\",\"description\":\"Conclua 20 fases no total\",\"rarity\":\"very_rare\",\"category\":\"Campanha|Campaign|Campaña|冒険|캠페인\"},{\"id\":\"lili_21\",\"rank\":\"gold\",\"name\":\"Rainha da colheita\",\"description\":\"Colete 500 morangos no total\",\"rarity\":\"very_rare\",\"category\":\"Coleta|Collecting|Colección|収集|수집\"},{\"id\":\"lili_22\",\"rank\":\"gold\",\"name\":\"Princesa incansável\",\"description\":\"Conclua 50 fases no total\",\"rarity\":\"very_rare\",\"category\":\"Campanha|Campaign|Campaña|冒険|캠페인\"},{\"id\":\"lili_23\",\"rank\":\"gold\",\"name\":\"Mestre dos saltos\",\"description\":\"Realize 1000 saltos válidos\",\"rarity\":\"ultra_rare\",\"category\":\"Saltos|Jumps|Saltos|ジャンプ|점프\"},{\"id\":\"lili_24\",\"rank\":\"gold\",\"name\":\"Invencível\",\"description\":\"Conclua 5 fases seguidas sem morrer\",\"rarity\":\"ultra_rare\",\"category\":\"Sobrevivência|Survival|Supervivencia|生存|생존\"},{\"id\":\"lili_25\",\"rank\":\"pixel\",\"name\":\"Rainha dos morangos\",\"description\":\"Desbloqueie as outras 24 conquistas\",\"rarity\":\"legendary\",\"category\":\"Pixel\"}],\"legacy\":{\"bronze\":\"lili_01\",\"silver\":\"lili_04\",\"gold\":\"lili_13\"},\"pixelId\":\"lili_25\",\"required\":[\"lili_01\",\"lili_02\",\"lili_03\",\"lili_04\",\"lili_05\",\"lili_06\",\"lili_07\",\"lili_08\",\"lili_09\",\"lili_10\",\"lili_11\",\"lili_12\",\"lili_13\",\"lili_14\",\"lili_15\",\"lili_16\",\"lili_17\",\"lili_18\",\"lili_19\",\"lili_20\",\"lili_21\",\"lili_22\",\"lili_23\",\"lili_24\"]}"
+  if((await read(ref))?.payload!==payload)await F.setDoc(ref,{payload})
+ }
+ function announce(){
+  if(!auth.currentUser?.emailVerified)return
+  publishing??=publish().catch(e=>{publishing=null;console.warn('Pixel Medals',e.code)})
+ }
+ A.onAuthStateChanged(auth,announce)
  async function readMedals(game,uid){
-  check(game);await connectDatabase();
+  check(game);announce();await connectDatabase();
   const flags=await read(doc(uid,game==='lili'?'achievementsV2':'collections',game))||{};
   return summarizeAchievements(game,flags);
  }
  async function unlockAchievements(game,requested){
-  check(game);const medals=getAchievements(game);
+  check(game);announce();const medals=getAchievements(game);
   if(!Array.isArray(requested)||requested.length>medals.length)fail('pixel/achievement');
   const unique=[...new Set(requested)];
   if(unique.some(id=>!medals.some(m=>m.id===id&&m.rank!=='pixel')))fail('pixel/achievement');
