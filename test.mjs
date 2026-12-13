@@ -1,0 +1,13 @@
+import assert from 'node:assert/strict';
+import {getAchievements,planUnlocks,summarizeAchievements} from './pixel-sdk.js';
+import {evaluateLili} from './lili-achievements.js';
+const all=getAchievements('lili'); assert.equal(all.length,25); assert.equal(new Set(all.map(x=>x.id)).size,25);
+const first=planUnlocks('lili',{},['lili_01','lili_01']); assert.deepEqual(first.added,['lili_01']); assert.equal(summarizeAchievements('lili',first.next).percent,4);
+assert.deepEqual(planUnlocks('lili',first.next,['lili_01']).added,[]);
+assert.throws(()=>planUnlocks('lili',{},['lili_25'])); assert.throws(()=>getAchievements('toString'));
+const almost=planUnlocks('lili',{},all.slice(0,23).map(m=>m.id)); assert.equal(almost.next.lili_25,undefined);
+const full=planUnlocks('lili',almost.next,['lili_24']); assert.deepEqual(full.added,['lili_24','lili_25']); assert.equal(summarizeAchievements('lili',full.next).percent,100);
+assert.deepEqual(summarizeAchievements('lili',full.next).counts,{bronze:12,silver:8,gold:4,pixel:1});
+assert.deepEqual(evaluateLili({}),[]); assert.equal(evaluateLili({strawberries:500,jumps:1000,completed:50,levels:[1,2,3],bestCleanStreak:5}).length,24);
+assert.equal(planUnlocks('road-striker',{},['bronze','silver','gold']).next.pixel,true);
+console.log('OK: catálogo, duplicatas, bloqueio Pixel, conclusão, contagem, objetivos e legado.');

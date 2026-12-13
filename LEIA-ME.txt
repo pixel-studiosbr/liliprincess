@@ -1,0 +1,41 @@
+LILI'S ADVENTURE + PIXEL ID 2.1
+
+PUBLICAÇÃO: envie index.html, pixel-sdk.js, lili-achievements.js e lili-pixel-integration.js juntos para a raiz do repositório da Lili. Os arquivos de teste, package.json e este guia não são necessários para o jogo publicado. Se já usa manifesto/service worker, preserve-os e atualize o cache para incluir os módulos novos. Este pacote é a integração web do HTML recebido, não um novo PWA instalável completo.
+
+Para manter a sessão entre o site e o jogo, use exatamente a mesma origem (protocolo, host e porta), mesmo projeto Firebase e nome do app Firebase pixel-id. Repositórios do mesmo usuário GitHub Pages podem usar caminhos diferentes no mesmo host. Domínios/subdomínios distintos ou navegador/perfil diferente exigem novo login. Não transfira tokens por URL. Autorize o host em Authentication > Settings > Authorized domains e mantenha os provedores de login habilitados. Localhost usa outra origem. Abra por HTTP(S), não file://.
+
+FIREBASE: mescle firestore-regras-adicionar.txt nas regras existentes (não substitua as regras inteiras). Site: atualize pixel-sdk.js para 2.1 e adapte a galeria a id.achievements('lili'), que retorna medals, earned, counts, total e percent. Sem isso, o site antigo não mostra corretamente as 25 medalhas. Não houve publicação automática no GitHub nem no Firebase.
+
+OBJETIVOS: 12 bronze, 8 prata, 4 ouro, 1 Pixel automática. Morangos (incluindo dourados), saltos efetivos, fases concluídas (campanha e rotas), fases 1/2/3 distintas (somente campanha), e sequências sem morte. Consideramos morte cair no abismo ou perder a última vida; dano simples não conta. Retomar save anterior invalida a sequência limpa da fase atual de forma conservadora. Contadores locais por UID, não transferidos de visitantes; conquistas confirmadas no Firestore são compartilhadas entre dispositivos, mas contadores parciais não. Raridades editoriais. Não há proteção antifraude forte contra manipulação do cliente. Login e Firebase real precisam de teste após publicar regras.
+
+TESTE: node test.mjs valida lógica pura do catálogo; node --check lili-pixel-integration.js valida sintaxe. Em HTTPS, entre com conta verificada, crie perfil se necessário, jogue e pegue um morango, confira a notificação e a galeria, depois confira o site atualizado. Teste também recarregar a página com a conta conectada. Não houve teste autenticado real nesta entrega.
+
+Correção de menu: o index.html inclui uma cópia integrada do SDK 2.1 e dos adaptadores, para abrir os painéis também via arquivo local. Para mudanças futuras no SDK, é necessário regenerar a cópia integrada ou voltar à importação modular via HTTPS. Firebase exige conexão e origem autorizada.
+
+
+ATUALIZAÇÃO — CAMPANHA INFINITA
+A campanha utiliza os 40 cenários existentes e sementes novas em cada fase. Cada três fases há um chefe, cinco variações. Após completar uma fase, o save aponta para a próxima. Saves antigos de campanha de três fases foram mantidos em chaves antigas e não são importados para a campanha infinita. As 25 conquistas mantêm os IDs do SDK 2.1; a conquista das fases 1, 2 e 3 mantém os mesmos critérios. Os painéis Pixel ID e Medalhas usam assets SVG/PNG incorporados ao HTML. O Firebase precisa das regras 2.1 já fornecidas; não houve alteração no site nem nas regras publicadas.
+
+
+ATUALIZAÇÃO ARCADE
+O jogo ocupa a viewport na abertura. O modo de tela cheia nativo é solicitado ao iniciar ou retomar uma partida (exige gesto do jogador). F alterna tela cheia.
+Novas campanhas e rotas usam a gramática procedural 2: introdução, ensino, desafios, descanso, remix, saída. Saves já existentes mantêm a geometria antiga na fase salva e usam a nova a partir da próxima fase. Chefes possuem arena, aviso de ataque, recuperação e segunda forma. O SDK e as 25 conquistas permanecem inalterados.
+
+Introdução: logos originais incorporadas no HTML, Pixel Console seguido de Pixel Engine, com fade e pulo por toque, clique, teclado ou gamepad. Controles de toque seguem o tipo real de entrada, não a largura da janela. No PC híbrido, toque ativa e mouse/teclado desativa; no celular/tablet permanecem disponíveis durante a partida.
+
+Correção de introdução: fundo branco em toda a viewport, fade de cada logo (0,9 s entrada, 1,3 s visível, 1 s saída), opção de pular preservada.
+
+
+ATUALIZAÇÃO PWA 1.0.0
+Publique index.html, manifest.webmanifest, sw.js, icons/ e os três arquivos JS no mesmo nível (raiz do repositório da Lili). Não altere o site principal. Requer HTTPS (GitHub Pages) ou localhost. Abra por URL, não por file://. No Chrome/Edge Android ou PC, use Instalar jogo quando aparecer ou a opção de instalação do navegador. No Safari iOS, use Compartilhar > Adicionar à Tela de Início. A orientação landscape é uma preferência e pode não ser aplicada por todos os navegadores.
+O clique direito e menu de contexto são bloqueados no jogo. Isso não impede ferramentas de desenvolvedor nem protege o código-fonte.
+Depois de uma visita online completa e instalação do service worker, o jogo e seus assets incorporados estão disponíveis offline. Autenticação, carregamento de perfil e medalhas online continuam dependendo do Firebase; o service worker não armazena respostas de autenticação/Firestore.
+O cache tem nome exclusivo por escopo da Lili, e não interfere nos outros jogos. Para cada nova publicação, aumente a versão CACHE em sw.js e publique junto do novo index.html/arquivos. Feche todas as abas/janelas da Lili e reabra para ativar a versão nova; não é necessário limpar o cache dos outros jogos. O modo offline usa o snapshot da versão instalada; a navegação online tenta a rede primeiro.
+
+
+TRILHA HAPPY CHIPTUNES
+Quatro músicas OGG em music/; menu NPC Theme, fases Sunny Afternoon, Adventure Begins Loop e Where It's Safe, chefes Adventure Begins Loop. O áudio inicia após interação com o jogo e respeita a opção SOM. O service worker v1.0.3 inclui as faixas no cache offline. Consulte music/CREDITOS.txt para a origem.
+
+
+ATUALIZAÇÃO TRILHA 14 MÚSICAS — PWA 1.0.4
+Mantém as quatro faixas Happy Chiptunes e adiciona dez loops de xDeviruchi. Menu: Title Theme; fases selecionadas por bioma; chefes Prepare for Battle! ou Decisive Battle; segunda forma Decisive Battle com intensidade maior; conclusão Where It's Safe ou The Final of The Fantasy. Opções > Créditos musicais. Consulte music/CREDITOS.txt para atribuição, fontes e licenças. Publique index.html, sw.js e todos os arquivos music/ junto aos demais arquivos PWA. Feche abas e janelas antigas para ativar o novo cache. Não há alterações ao Firebase ou ao site principal.

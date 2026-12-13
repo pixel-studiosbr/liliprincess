@@ -1,0 +1,39 @@
+// INSERIR dentro de match /databases/{database}/documents, sem apagar regras existentes.
+// Leitura: dono ou perfil público, conforme campo visible existente.
+match /players/{uid}/achievementsV2/{game} {
+  function owner() { return request.auth != null && request.auth.uid == uid; }
+  function verifiedOwner() { return owner() && request.auth.token.email_verified == true; }
+  function valid(d) {
+    return game == 'lili' && d.keys().hasOnly(['lili_01', 'lili_02', 'lili_03', 'lili_04', 'lili_05', 'lili_06', 'lili_07', 'lili_08', 'lili_09', 'lili_10', 'lili_11', 'lili_12', 'lili_13', 'lili_14', 'lili_15', 'lili_16', 'lili_17', 'lili_18', 'lili_19', 'lili_20', 'lili_21', 'lili_22', 'lili_23', 'lili_24', 'lili_25']) &&
+      (!('lili_01' in d) || d.lili_01 == true) &&
+      (!('lili_02' in d) || d.lili_02 == true) &&
+      (!('lili_03' in d) || d.lili_03 == true) &&
+      (!('lili_04' in d) || d.lili_04 == true) &&
+      (!('lili_05' in d) || d.lili_05 == true) &&
+      (!('lili_06' in d) || d.lili_06 == true) &&
+      (!('lili_07' in d) || d.lili_07 == true) &&
+      (!('lili_08' in d) || d.lili_08 == true) &&
+      (!('lili_09' in d) || d.lili_09 == true) &&
+      (!('lili_10' in d) || d.lili_10 == true) &&
+      (!('lili_11' in d) || d.lili_11 == true) &&
+      (!('lili_12' in d) || d.lili_12 == true) &&
+      (!('lili_13' in d) || d.lili_13 == true) &&
+      (!('lili_14' in d) || d.lili_14 == true) &&
+      (!('lili_15' in d) || d.lili_15 == true) &&
+      (!('lili_16' in d) || d.lili_16 == true) &&
+      (!('lili_17' in d) || d.lili_17 == true) &&
+      (!('lili_18' in d) || d.lili_18 == true) &&
+      (!('lili_19' in d) || d.lili_19 == true) &&
+      (!('lili_20' in d) || d.lili_20 == true) &&
+      (!('lili_21' in d) || d.lili_21 == true) &&
+      (!('lili_22' in d) || d.lili_22 == true) &&
+      (!('lili_23' in d) || d.lili_23 == true) &&
+      (!('lili_24' in d) || d.lili_24 == true) &&
+      (!('lili_25' in d) || d.lili_25 == true) &&
+      (('lili_25' in d) == d.keys().hasAll(['lili_01', 'lili_02', 'lili_03', 'lili_04', 'lili_05', 'lili_06', 'lili_07', 'lili_08', 'lili_09', 'lili_10', 'lili_11', 'lili_12', 'lili_13', 'lili_14', 'lili_15', 'lili_16', 'lili_17', 'lili_18', 'lili_19', 'lili_20', 'lili_21', 'lili_22', 'lili_23', 'lili_24']));
+  }
+  allow read: if game == 'lili' && (owner() || (request.auth != null && get(/databases/$(database)/documents/players/$(uid)).data.visible == true));
+  allow create: if verifiedOwner() && exists(/databases/$(database)/documents/players/$(uid)) && valid(request.resource.data);
+  allow update: if verifiedOwner() && exists(/databases/$(database)/documents/players/$(uid)) && valid(request.resource.data) && request.resource.data.keys().hasAll(resource.data.keys());
+  allow delete: if owner() && game == 'lili';
+}
