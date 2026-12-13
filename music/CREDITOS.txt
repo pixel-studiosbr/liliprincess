@@ -1,0 +1,19 @@
+Happy Chiptunes — HoliznaCC0. Faixas: Adventure Begins Loop, Sunny Afternoon, Where It's Safe, NPC Theme. Origem: pacote fornecido pelo usuário. O ZIP não contém licença separada. https://opengameart.org/content/happy-chiptunes-collection
+
+
+8-bit Fantasy & Adventure Music (2021) — Marllon Silva (a.k.a. xDeviruchi).
+Fonte: https://xdeviruchi.itch.io/8-bit-fantasy-adventure-music-pack
+Licença: Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0).
+https://creativecommons.org/licenses/by-sa/4.0/
+Alterações: conversão WAV para Ogg Vorbis; uso dos segmentos Loop originais quando fornecidos e das faixas completas nos dois loops sem segmentos separados. Reprodução em loop e alteração temporária da velocidade na batalha. Os arquivos de música de xDeviruchi continuam sob CC BY-SA 4.0.
+Faixas:
+xd-journey.ogg — And The Journey Begins
+xd-decisive.ogg — Decisive Battle
+xd-explore.ogg — Exploring The Unknown
+xd-minigame.ogg — Minigame
+xd-dungeon.ogg — Mysterious Dungeon
+xd-prepare.ogg — Prepare for Battle!
+xd-rest.ogg — Take some rest and eat some food!
+xd-final.ogg — The Final of The Fantasy
+xd-ice.ogg — The Icy Cave
+xd-title.ogg — Title Theme
