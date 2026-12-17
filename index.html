@@ -275,6 +275,19 @@ html.introActive .wrap{visibility:hidden;pointer-events:none}
 .wrap > header { display: none !important; }
 </style>
 <!-- Music: HoliznaCC0 (Happy Chiptunes) and Marllon Silva / xDeviruchi (8-bit Fantasy & Adventure Music, 2021), CC BY-SA 4.0 for xDeviruchi tracks. Source and modifications in music/CREDITOS.txt. -->
+<style id="lili-royal-mobile-controls">
+/* Royal controller: exclusively mobile; original input bindings retained. */
+html:not(.touchEnabled) #mobileControls{display:none!important;pointer-events:none!important}
+html.touchEnabled #mobileControls{--control-size:clamp(66px,19vw,94px);gap:12px;box-sizing:border-box;align-items:flex-end;justify-content:space-between;}
+html.touchEnabled #mobileControls .control-set{gap:clamp(7px,1.6vw,14px);align-items:flex-end;}
+html.touchEnabled #mobileControls .touch{position:relative;box-sizing:border-box;flex:none;width:var(--control-size);height:var(--control-size);min-width:0;padding:0;opacity:1;border:3px solid #ffe2ab;border-radius:24%;background:linear-gradient(155deg,#f3d7ff 0%,#c59ae8 43%,#8055ad 100%);color:#fff8ff;text-shadow:0 2px #633d8d,0 0 3px #633d8d;font-size:clamp(25px,8vw,40px);line-height:1;box-shadow:0 6px 0 #573568,0 9px 12px #21112a88,inset 0 3px 0 #fff9,inset 0 -5px 0 #673b9844;touch-action:none;}
+html.touchEnabled #mobileControls .touch::before{content:"";position:absolute;inset:5px;border:1px solid #fff8;border-radius:inherit;pointer-events:none;}
+html.touchEnabled #mobileControls .touch.action{border-radius:50%;background:linear-gradient(150deg,#ffdeec,#f18ab9 47%,#c34182);text-shadow:0 2px #a62b68,0 0 3px #a62b68;box-shadow:0 6px 0 #832c61,0 9px 12px #21112a88,inset 0 3px 0 #fff9,inset 0 -5px 0 #a52d6844;}
+html.touchEnabled #mobileControls [data-control="jump"]{background:linear-gradient(150deg,#fff1c5,#ffc3d9 45%,#e76ca8);}
+html.touchEnabled #mobileControls .touch.action::after{content:"✦";position:absolute;top:8%;right:13%;font-size:13px;color:#fff2b0;text-shadow:0 1px #9c4576;pointer-events:none;}
+html.touchEnabled #mobileControls .touch.active,html.touchEnabled #mobileControls .touch:active{transform:translateY(4px);filter:brightness(1.18);box-shadow:0 2px 0 #633657,inset 0 2px 7px #63365755;border-bottom-width:3px;}
+@media(orientation:landscape){html.touchEnabled #mobileControls{--control-size:clamp(58px,17dvh,88px);position:absolute;left:0;right:0;bottom:max(12px,env(safe-area-inset-bottom));padding:0 max(15px,env(safe-area-inset-right)) 0 max(15px,env(safe-area-inset-left));pointer-events:none;max-width:none;z-index:6;}html.touchEnabled #mobileControls .touch{pointer-events:auto;font-size:clamp(24px,7dvh,37px);}html.touchEnabled #mobileControls .control-set:last-child [data-control="attack"]{margin-bottom:12px;}}
+</style>
 </head>
 <body>
 <section id="pixelIntro" aria-label="Introdução Pixel Studios" role="region">
@@ -1367,10 +1380,10 @@ const touchScreen=window.matchMedia?.('(any-pointer: coarse)');
 const primaryTouch=window.matchMedia?.('(pointer: coarse)');
 const noHover=window.matchMedia?.('(hover: none)');
 const tallScreen=window.matchMedia?.('(orientation: portrait)');
-const mobile=()=>Boolean(navigator.userAgentData?.mobile||/Android|iPhone|iPad|iPod|Mobile|Silk/i.test(navigator.userAgent||'')||(/Mac/i.test(navigator.platform||'')&&navigator.maxTouchPoints>1)||((primaryTouch?.matches||noHover?.matches)&&navigator.maxTouchPoints>0));
-let hybridTouch=false;
+const mobile=()=>Boolean(navigator.userAgentData?.mobile||/Android|iPhone|iPad|iPod|Mobile|Silk/i.test(navigator.userAgent||'')||(/Mac/i.test(navigator.platform||'')&&navigator.maxTouchPoints>1));
+
 function updateTouchControls(){
- const enabled=mobile()||hybridTouch;
+ const enabled=mobile();
  page.classList.toggle('touchEnabled',enabled);
  for(const btn of document.querySelectorAll('[data-control]')){
   btn.disabled=!enabled;btn.tabIndex=enabled?0:-1;
@@ -1379,8 +1392,6 @@ function updateTouchControls(){
 }
 updateTouchControls();
 for(const mq of [touchScreen,primaryTouch,noHover])mq?.addEventListener?.('change',updateTouchControls);
-window.addEventListener('pointerdown',e=>{if(mobile())return;if(e.pointerType==='touch'||e.pointerType==='pen'){hybridTouch=true;updateTouchControls()}else if(e.pointerType==='mouse'&&hybridTouch){hybridTouch=false;updateTouchControls()}},true);
-window.addEventListener('keydown',e=>{if(!mobile()&&hybridTouch&&!e.altKey&&!e.ctrlKey&&!e.metaKey){hybridTouch=false;updateTouchControls()}},true);
 const phoneGate=$('rotatePhone');
 let turnNeeded=false,lockPending=false;
 function syncRotation(){
